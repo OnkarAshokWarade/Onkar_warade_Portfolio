@@ -10,7 +10,7 @@ function Footer() {
           <p className="site-footer-note">Designing useful intelligence, one thoughtful system at a time.</p>
         </div>
         <ul className="site-footer-contact" aria-label="Contact">
-          <li><a href={`mailto:${personalInfo.footerEmail}`}><Mail size={16} aria-hidden="true" />{personalInfo.footerEmail}</a></li>
+          <li><a href={`mailto:${personalInfo.email}`}><Mail size={16} aria-hidden="true" />{personalInfo.email}</a></li>
           <li><a href={personalInfo.phoneLink}><Phone size={16} aria-hidden="true" />{personalInfo.phone}</a></li>
         </ul>
         <a className="site-footer-top" href="#home">Back to top <ArrowUp size={15} aria-hidden="true" /></a>

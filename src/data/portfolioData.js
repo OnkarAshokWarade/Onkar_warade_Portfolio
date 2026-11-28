@@ -20,11 +20,10 @@ export const personalInfo = {
   initials: 'OW',
   primaryRole: 'AI & ML Engineer',
   secondaryRole: 'Full Stack Developer',
-  email: 'onkarwarade45@gmail.com',
+  email: 'onkarwarade.skn.it@gmail.com',
   phone: '+91 9322070390',
   phoneLink: 'tel:+919322070390',
   location: 'Pune, Maharashtra, India',
-  footerEmail: 'onkarwarade.skn.it@gmail.com',
 }
 
 export const socialLinks = {
