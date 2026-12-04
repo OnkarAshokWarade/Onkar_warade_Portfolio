@@ -304,54 +304,15 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .toolkit-section .tech-grid > .tech-card:nth-child(2n+1):nth-last-child(1) { grid-column: 2 / span 2; }
 }
 
-/* ---------- Approach: "from signal to product" animated visual ----------
-   Shown beside the heading on desktop, where that space was empty. All CSS motion
-   is transform/opacity; the travelling signals are SVG animateMotion, paused off-screen. */
+/* ---------- Approach: 3D "data morph" visual ----------
+   Shown beside the heading on desktop, drawn on canvas (see DataMorph.jsx). */
 .approach-visual { display: none; }
 
 @media (min-width: 64rem) {
   .approach-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: center; gap: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: clamp(2.75rem, 6vw, 4.25rem); }
   .approach-top .block-head { margin-bottom: 0; }
-  .approach-visual { position: relative; display: block; margin: 0; padding: 1rem 1rem .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: radial-gradient(circle at 72% 50%, rgba(126, 51, 206, .24), transparent 62%), rgba(19, 14, 30, .55); box-shadow: inset 0 1px rgba(255, 255, 255, .04), 0 1.5rem 3.5rem rgba(0, 0, 0, .25); }
-  .approach-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .approach-visual { position: relative; display: block; margin: 0; padding: .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: radial-gradient(circle at 72% 50%, rgba(126, 51, 206, .24), transparent 62%), rgba(19, 14, 30, .55); box-shadow: inset 0 1px rgba(255, 255, 255, .04), 0 1.5rem 3.5rem rgba(0, 0, 0, .25); }
+  .approach-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+  .approach-visual canvas:active { cursor: grabbing; }
 }
 
-.av-orbit { fill: none; stroke: rgba(199, 125, 255, .16); stroke-width: 1; stroke-dasharray: 3 7; transform-box: view-box; transform-origin: 240px 180px; animation: avSpin 38s linear infinite; }
-.av-orbit-inner { stroke: rgba(85, 220, 231, .14); animation-duration: 26s; animation-direction: reverse; }
-.av-edges line { stroke: rgba(198, 144, 255, .13); stroke-width: 1; }
-.av-routes path { fill: none; stroke: rgba(85, 220, 231, .2); stroke-width: 1.2; }
-
-.av-signal-halo { fill: rgba(85, 220, 231, .22); }
-.av-signal-core { fill: #55dce7; }
-.av-signal-violet .av-signal-halo { fill: rgba(199, 125, 255, .24); }
-.av-signal-violet .av-signal-core { fill: #c77dff; }
-
-.av-node-ring { fill: #170f27; stroke: rgba(199, 125, 255, .75); stroke-width: 1.5; }
-.av-node-core { fill: #c77dff; }
-.av-node-input .av-node-ring { stroke: rgba(85, 220, 231, .8); }
-.av-node-input .av-node-core { fill: #55dce7; }
-.av-node-ping { fill: none; stroke: #c77dff; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: avPing 2.8s ease-out infinite; animation-delay: var(--d, 0s); }
-.av-node-input .av-node-ping { stroke: #55dce7; }
-
-.av-window-frame { fill: #170f27; stroke: rgba(199, 125, 255, .45); stroke-width: 1.2; }
-.av-window-divider { stroke: rgba(199, 125, 255, .2); }
-.av-bar { fill: url(#av-bar); transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: avBuild 3.6s cubic-bezier(.2, .75, .25, 1) infinite; }
-.av-bar-2 { animation-delay: .25s; }
-.av-bar-3 { animation-delay: .5s; }
-.av-bar-4 { animation-delay: .75s; }
-.av-check circle { fill: #8fdc57; }
-.av-check path { fill: none; stroke: #0b0713; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.av-check { transform-box: fill-box; transform-origin: center; animation: avPop 3.6s ease-in-out infinite; }
-
-.av-labels text { fill: #a49cb0; font-family: var(--code-font); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-anchor: middle; }
-
-@keyframes avSpin { to { transform: rotate(360deg); } }
-@keyframes avPing { 0% { opacity: .65; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
-@keyframes avBuild { 0%, 8% { transform: scaleX(0); } 38%, 82% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
-@keyframes avPop { 0%, 46% { opacity: 0; transform: scale(.4); } 56%, 84% { opacity: 1; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(.4); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .av-orbit, .av-node-ping { animation: none; }
-  .av-bar { animation: none; transform: none; }
-  .av-check { animation: none; opacity: 1; }
-}
