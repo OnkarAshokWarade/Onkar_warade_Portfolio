@@ -325,3 +325,27 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .focus-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
   .focus-visual canvas:active { cursor: grabbing; }
 }
+
+/* ---------- Hero card: digit classifier (inside the existing code-card shell) ---------- */
+.dc-body { box-sizing: border-box; padding: .7rem .85rem .6rem; }
+.dc-body svg { display: block; width: 100%; height: auto; }
+.dc-row { margin: .3rem 0 0; font: 600 .66rem/1.3 var(--code-font); }
+.dc-muted, .dc-wait { color: #8f879c; }
+.dc-good { color: #8fdc57; }
+.dc-cap { fill: #6f6780; font: 600 8px var(--code-font); letter-spacing: .08em; }
+.dc-px { fill: rgba(189, 114, 236, .1); transition: fill .15s; }
+.dc-px.on { fill: #68d0df; }
+.dc-edge { stroke: rgba(189, 114, 236, .18); stroke-width: 1; transition: stroke .3s; }
+.dc-edge.on { stroke: rgba(104, 208, 223, .75); }
+.dc-node { fill: #1a1226; stroke: rgba(189, 114, 236, .6); stroke-width: 1.2; transition: fill .3s; }
+.dc-node.on { fill: #bd72ec; }
+.dc-track { fill: rgba(189, 114, 236, .08); }
+.dc-bar { fill: rgba(189, 114, 236, .35); transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform .6s cubic-bezier(.2, .75, .25, 1); }
+.dc-bar.win { fill: #8fdc57; }
+.dc-lbl { fill: #8f879c; font: 600 9px var(--code-font); }
+.dc-lbl.win { fill: #8fdc57; }
+.dc-card .code-animation-bar > strong { min-width: 4.5em; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-px, .dc-edge, .dc-node, .dc-bar { transition: none; }
+}

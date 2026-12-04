@@ -1,23 +1,6 @@
+import DigitClassifier from '../components/DigitClassifier'
 import { ArrowUpRight, Check, ChevronDown, Code2, Network } from 'lucide-react'
 import { personalInfo, socialLinks } from '../data/portfolioData'
-
-function HeroCodeVisual() {
-  return (
-    <div className="hero-code-animation" aria-label="Animated code editor representing intelligent product engineering" role="img">
-      <div className="code-animation-bar"><i /><i /><i /><span>intelligence.py</span><strong>RUNNING</strong></div>
-      <div className="code-animation-body">
-        <span><b>01</b><code><em>import</em> numpy <em>as</em> np</code></span>
-        <span><b>02</b><code><em>from</em> sklearn <em>import</em> Pipeline</code></span>
-        <span><b>03</b><code /></span>
-        <span><b>04</b><code><em>class</em> <strong>IntelligentSystem</strong>:</code></span>
-        <span><b>05</b><code>&nbsp;&nbsp;<em>def</em> <strong>build</strong>(self, data):</code></span>
-        <span><b>06</b><code>&nbsp;&nbsp;&nbsp;&nbsp;features = self.transform(data)</code></span>
-        <span><b>07</b><code>&nbsp;&nbsp;&nbsp;&nbsp;model = self.train(features)</code></span>
-        <span><b>08</b><code>&nbsp;&nbsp;&nbsp;&nbsp;<em>return</em> model.predict()<i className="code-cursor" /></code></span>
-      </div>
-    </div>
-  )
-}
 
 function HeroSection() {
   return (
@@ -32,7 +15,7 @@ function HeroSection() {
       <figure className="hero-profile-frame">
         <div className="hero-profile-crop"><img src="/onkar-profile.jpeg" alt={`${personalInfo.name}, AI and ML engineer and full stack developer`} width="1254" height="1254" fetchPriority="high" decoding="async" /></div>
       </figure>
-      <HeroCodeVisual />
+      <DigitClassifier />
     </div></div></section>
   )
 }

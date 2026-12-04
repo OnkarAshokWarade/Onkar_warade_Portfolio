@@ -257,57 +257,6 @@ body::before {
   letter-spacing: .1em;
 }
 
-.code-animation-body {
-  display: grid;
-  padding: .8rem 1rem 1rem;
-  gap: .34rem;
-  color: #b9b1c1;
-  font: 500 .68rem/1.25 var(--mono);
-}
-
-.code-animation-body > span {
-  display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
-  opacity: .38;
-  animation: toolkitCodeLine 8s ease-in-out infinite;
-}
-
-.code-animation-body > span:nth-child(2) { animation-delay: -.8s; }
-.code-animation-body > span:nth-child(3) { animation-delay: -1.6s; }
-.code-animation-body > span:nth-child(4) { animation-delay: -2.4s; }
-.code-animation-body > span:nth-child(5) { animation-delay: -3.2s; }
-.code-animation-body > span:nth-child(6) { animation-delay: -4s; }
-.code-animation-body > span:nth-child(7) { animation-delay: -4.8s; }
-.code-animation-body > span:nth-child(8) { animation-delay: -5.6s; }
-.code-animation-body > span:nth-child(9) { animation-delay: -6.4s; }
-.code-animation-body > span:nth-child(10) { animation-delay: -7.2s; }
-
-.code-animation-body b {
-  color: #5f5867;
-  font-weight: 500;
-}
-
-.code-animation-body code {
-  overflow: hidden;
-  color: #bcb5c5;
-  font: inherit;
-  white-space: nowrap;
-}
-
-.code-animation-body em { color: #bd72ec; font-style: normal; }
-.code-animation-body strong { color: #68d0df; font-weight: 600; }
-
-.code-cursor {
-  display: inline-block;
-  width: .42rem;
-  height: .82rem;
-  margin-left: .18rem;
-  vertical-align: -.12rem;
-  background: #6ce0ed;
-  box-shadow: 0 0 .6rem rgba(108, 224, 237, .7);
-  animation: toolkitCursorBlink .9s steps(1) infinite;
-}
-
 .toolkit-video {
   opacity: .52;
   filter: grayscale(.16) saturate(.78) contrast(1.08) brightness(.7) hue-rotate(7deg);
@@ -569,16 +518,6 @@ body::before {
     top: -2rem;
   }
 
-  .code-animation-body {
-    padding: .7rem .75rem;
-    gap: .25rem;
-    font-size: .53rem;
-  }
-
-  .code-animation-body > span {
-    grid-template-columns: 1.2rem minmax(0, 1fr);
-  }
-
   .toolkit-video {
     opacity: .34;
     filter: grayscale(.25) saturate(.65) contrast(1.06) brightness(.62);
@@ -707,15 +646,6 @@ body::before {
 @keyframes toolkitCodeScan {
   from { transform: translateY(-5rem); }
   to { transform: translateY(15rem); }
-}
-
-@keyframes toolkitCodeLine {
-  0%, 18%, 100% { opacity: .34; transform: translateX(0); }
-  8% { opacity: .9; transform: translateX(.18rem); }
-}
-
-@keyframes toolkitCursorBlink {
-  50% { opacity: 0; }
 }
 
 @keyframes toolkitGridDrift {
