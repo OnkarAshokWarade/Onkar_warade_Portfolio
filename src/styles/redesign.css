@@ -165,7 +165,9 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .block-experience .focus-head { position: sticky; top: 6.5rem; }
 }
 .role-live { display: inline-flex; min-height: 2rem; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 999px; color: #2f5a0c; background: rgba(185, 233, 78, .35); font-family: var(--code-font); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.role-live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(143, 220, 87, .5); animation: liveDot 2.2s ease-out infinite; }
+.role-live i { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: var(--green); }
+/* pulse ring drawn with transform + opacity, so it never repaints the page */
+.role-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: liveRing 2.2s ease-out infinite; }
 .role-kind { color: var(--ink-faint); font-family: var(--code-font); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 .role-company { margin-top: .6rem; color: var(--cyan); font-size: 1.1rem; font-weight: 650; }
 .role-description { max-width: 36rem; margin-top: 1rem; color: var(--ink-body); line-height: 1.75; }
@@ -238,10 +240,10 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
 .site-footer-top { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .35rem; color: var(--ink-strong); font-size: .88rem; font-weight: 600; text-decoration: none; }
 .site-footer-top:hover { color: var(--cyan); }
 
-@keyframes liveDot { 70%, 100% { box-shadow: 0 0 0 .55rem rgba(143, 220, 87, 0); } }
+@keyframes liveRing { from { opacity: .5; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .role-live i { animation: none; }
+  .role-live i::after { animation: none; opacity: 0; }
   .principle::before, .topbar-links { transition: none; }
 }
 
@@ -304,26 +306,25 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .toolkit-section .tech-grid > .tech-card:nth-child(2n+1):nth-last-child(1) { grid-column: 2 / span 2; }
 }
 
-/* ---------- Approach: 3D "Request City" visual ----------
-   Shown beside the heading on desktop, drawn on canvas (see RequestCity.jsx). */
-.approach-visual { display: none; }
+/* ---------- 3D canvas cards (see RequestCity.jsx, SkillTesseract.jsx) ----------
+   Shown at every size. Phones and tablets get them stacked under the content; desktop
+   places Request City beside the Approach heading. Horizontal drags rotate the scene,
+   vertical swipes still scroll the page (touch-action: pan-y). */
+.approach-visual, .focus-visual { position: relative; display: block; max-width: 34rem; margin: 0; padding: .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; }
+.approach-visual canvas, .focus-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+.approach-visual canvas:active, .focus-visual canvas:active { cursor: grabbing; }
 
+.approach-visual { margin-bottom: clamp(2.75rem, 6vw, 4.25rem); background: radial-gradient(circle at 72% 50%, rgba(126, 51, 206, .24), transparent 62%), rgba(19, 14, 30, .55); box-shadow: inset 0 1px rgba(255, 255, 255, .04), 0 1.5rem 3.5rem rgba(0, 0, 0, .25); }
+.focus-visual { margin-top: 2.25rem; background: #fff; box-shadow: 0 1rem 2.5rem rgba(21, 40, 41, .06); }
+
+@media (max-width: 39.9375rem) {
+  .approach-visual, .focus-visual { padding: .25rem; border-radius: 1.1rem; }
+}
 @media (min-width: 64rem) {
   .approach-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: center; gap: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: clamp(2.75rem, 6vw, 4.25rem); }
   .approach-top .block-head { margin-bottom: 0; }
-  .approach-visual { position: relative; display: block; margin: 0; padding: .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: radial-gradient(circle at 72% 50%, rgba(126, 51, 206, .24), transparent 62%), rgba(19, 14, 30, .55); box-shadow: inset 0 1px rgba(255, 255, 255, .04), 0 1.5rem 3.5rem rgba(0, 0, 0, .25); }
-  .approach-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
-  .approach-visual canvas:active { cursor: grabbing; }
-}
-
-
-/* ---------- Current focus: Skill Tesseract card (light section) ---------- */
-.focus-visual { display: none; }
-
-@media (min-width: 64rem) {
-  .focus-visual { display: block; margin: 2.25rem 0 0; padding: .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: #fff; box-shadow: 0 1rem 2.5rem rgba(21, 40, 41, .06); }
-  .focus-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
-  .focus-visual canvas:active { cursor: grabbing; }
+  .approach-visual { max-width: none; margin-bottom: 0; }
+  .focus-visual { max-width: none; }
 }
 
 /* ---------- Hero card: digit classifier (inside the existing code-card shell) ---------- */
@@ -348,4 +349,12 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
 
 @media (prefers-reduced-motion: reduce) {
   .dc-px, .dc-edge, .dc-node, .dc-bar { transition: none; }
+}
+
+/* ---------- Phones and touch screens: keep scrolling smooth ----------
+   A live backdrop blur on a fixed bar (or on a pill that scrolls) is re-rendered on every
+   scroll frame on phones. A near-solid fill looks the same and costs nothing. */
+@media (max-width: 56.1875rem), (hover: none) and (pointer: coarse) {
+  .topbar.is-scrolled .topbar-inner { background: rgba(19, 14, 30, .95); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hero .availability { background: rgba(255, 255, 255, .95); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }

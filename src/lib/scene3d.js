@@ -86,7 +86,8 @@ export function mountScene(canvas, scene) {
     else draw()
   }
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    // small screens draw at a lower density: plenty sharp, much less fill work per frame
+    const dpr = Math.min(window.devicePixelRatio || 1, canvas.clientWidth < 600 ? 1.5 : 2)
     width = canvas.clientWidth
     height = canvas.clientHeight
     canvas.width = width * dpr

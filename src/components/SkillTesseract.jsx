@@ -41,6 +41,8 @@ function createScene() {
     const dt = lastT === null ? 0 : Math.min(Math.max(t - lastT, 0), 0.1)
     lastT = t
     const view = camera(t * 0.1, -0.3)
+    // text shrinks with the canvas on phones
+    const f = Math.min(1, Math.max(0.74, W / 460))
 
     // turn in three planes at once, then project 4D → 3D → screen
     const P = VERTICES.map((v) => {
@@ -84,15 +86,19 @@ function createScene() {
         const lead = i === 0
         dot(ctx, p, lead ? 7.5 : 4.5, '255,255,255', 1)
         dot(ctx, p, lead ? 5.5 : 3, lead ? PLUM : INK, 0.5 + depth * 0.5)
-        label(ctx, NAMES[i], p.x, p.y - 15 * p.s, lead ? PLUM : INK, 0.35 + depth * 0.65, (lead ? 13 : 11) * p.s)
+        label(ctx, NAMES[i], p.x, p.y - 15 * p.s * f, lead ? PLUM : INK, 0.35 + depth * 0.65, (lead ? 13 : 11) * p.s * f)
       })
 
+    // legend: a column at the bottom-left, or a 2 x 2 strip along the bottom on narrow canvases
+    const narrow = W < 420
     AXES.forEach((name, k) => {
+      const x = narrow ? 14 * f + (k % 2) * (W / 2) : 18 * f
+      const y = narrow ? H - (30 - Math.floor(k / 2) * 15) * f : H - (78 - k * 16) * f
       ctx.fillStyle = rgba(AXIS_COLORS[k], 1)
-      ctx.fillRect(18, H - 78 + k * 16, 16, 4)
-      text(ctx, name, 42, H - 76 + k * 16, INK, 0.7, 10)
+      ctx.fillRect(x, y, 16 * f, 4)
+      text(ctx, name, x + 24 * f, y + 2, INK, 0.7, 10 * f)
     })
-    text(ctx, '4 DIMENSIONS · 16 SKILLS · 1 ENGINEER', W - 18, 22, INK, 0.55, 10, 'right')
+    text(ctx, '4 DIMENSIONS · 16 SKILLS · 1 ENGINEER', W - 18 * f, 22 * f, INK, 0.55, 10 * f, 'right')
   }
 }
 

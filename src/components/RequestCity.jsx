@@ -61,6 +61,8 @@ function createScene() {
     const dt = lastT === null ? 0 : Math.min(Math.max(t - lastT, 0), 0.1)
     lastT = t
     const view = camera(0.75 + Math.sin(t * 0.12) * 0.35, -0.62)
+    // text shrinks with the canvas on phones
+    const f = Math.min(1, Math.max(0.74, W / 460))
 
     for (let gx = -5; gx <= 5; gx++) line(ctx, view([gx * 0.3 * S, GY, -0.8 * S]), view([gx * 0.3 * S, GY, 1.1 * S]), VIOLET, 0.08)
     for (let gz = -3; gz <= 4; gz++) line(ctx, view([-1.55 * S, GY, gz * 0.27 * S]), view([1.55 * S, GY, gz * 0.27 * S]), VIOLET, 0.08)
@@ -96,18 +98,18 @@ function createScene() {
       const c = back ? GREEN : CYAN
       dot(ctx, p, 14, c, 0.2)
       dot(ctx, p, 5, c, 1)
-      text(ctx, hop, p.x + 10, p.y - 14, c, 0.9, 10)
+      text(ctx, hop, p.x + 10 * f, p.y - 14 * f, c, 0.9, 10 * f)
     })
     BUILDINGS.forEach((b) => {
       const p = view([b.x * S, GY - b.h - 0.1, b.z * S])
-      label(ctx, b.name, p.x, p.y, b.c, 0.6 + (glow[b.id] || 0) * 0.4, 11)
+      label(ctx, b.name, p.x, p.y, b.c, 0.6 + (glow[b.id] || 0) * 0.4, 11 * f)
     })
 
     const served = OFFSETS.reduce((sum, offset) => sum + Math.floor((t + offset) / TRIP), 0)
-    text(ctx, `REQUESTS SERVED  ${String(served).padStart(4, '0')}`, 18, 22, WHITE, 0.85, 11)
-    text(ctx, `P95 LATENCY  ${118 + Math.round((Math.sin(t * 0.7) + 1) * 15)} ms`, 18, 40, GREEN, 0.9, 11)
-    text(ctx, `DOCKER REPLICAS  ${Math.round(load)}`, 18, 58, CYAN, 0.9, 11)
-    label(ctx, 'ONE CLICK  →  FULL STACK  →  ONE ANSWER', W / 2, H - 20, WHITE, 0.6, 11)
+    text(ctx, `REQUESTS SERVED  ${String(served).padStart(4, '0')}`, 18 * f, 22 * f, WHITE, 0.85, 11 * f)
+    text(ctx, `P95 LATENCY  ${118 + Math.round((Math.sin(t * 0.7) + 1) * 15)} ms`, 18 * f, 40 * f, GREEN, 0.9, 11 * f)
+    text(ctx, `DOCKER REPLICAS  ${Math.round(load)}`, 18 * f, 58 * f, CYAN, 0.9, 11 * f)
+    label(ctx, 'ONE CLICK  →  FULL STACK  →  ONE ANSWER', W / 2, H - 20 * f, WHITE, 0.6, 11 * f)
   }
 }
 
