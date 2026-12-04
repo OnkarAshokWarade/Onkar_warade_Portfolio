@@ -1,3 +1,4 @@
+import SkillTesseract from '../components/SkillTesseract'
 import { currentRole } from '../data/portfolioData'
 
 function ExperienceSection() {
@@ -25,6 +26,7 @@ function ExperienceSection() {
               </li>
             ))}
           </ol>
+          <SkillTesseract />
         </article>
       </div>
     </section>

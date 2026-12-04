@@ -1,4 +1,4 @@
-import DataMorph from '../components/DataMorph'
+import RequestCity from '../components/RequestCity'
 import { capabilities } from '../data/portfolioData'
 
 function ApproachSection() {
@@ -11,7 +11,7 @@ function ApproachSection() {
             <h2>Engineering ideas into <em>intelligent experiences.</em></h2>
             <p>I combine AI/ML problem-solving with full-stack web development to create useful, scalable software that feels considered from the first interaction to the last line of code.</p>
           </header>
-          <DataMorph />
+          <RequestCity />
         </div>
         <ol className="principles">
           {capabilities.map((item) => (

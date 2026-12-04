@@ -304,8 +304,8 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .toolkit-section .tech-grid > .tech-card:nth-child(2n+1):nth-last-child(1) { grid-column: 2 / span 2; }
 }
 
-/* ---------- Approach: 3D "data morph" visual ----------
-   Shown beside the heading on desktop, drawn on canvas (see DataMorph.jsx). */
+/* ---------- Approach: 3D "Request City" visual ----------
+   Shown beside the heading on desktop, drawn on canvas (see RequestCity.jsx). */
 .approach-visual { display: none; }
 
 @media (min-width: 64rem) {
@@ -316,3 +316,12 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
   .approach-visual canvas:active { cursor: grabbing; }
 }
 
+
+/* ---------- Current focus: Skill Tesseract card (light section) ---------- */
+.focus-visual { display: none; }
+
+@media (min-width: 64rem) {
+  .focus-visual { display: block; margin: 2.25rem 0 0; padding: .5rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: #fff; box-shadow: 0 1rem 2.5rem rgba(21, 40, 41, .06); }
+  .focus-visual canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+  .focus-visual canvas:active { cursor: grabbing; }
+}
