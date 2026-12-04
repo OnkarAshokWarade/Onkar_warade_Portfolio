@@ -7,10 +7,13 @@ const DIGITS = {
   7: ['########', '......##', '.....##.', '....##..', '...##...', '..##....', '..##....', '..##....'],
   3: ['.######.', '##....##', '......##', '..#####.', '......##', '......##', '##....##', '.######.'],
   0: ['.######.', '##....##', '##...###', '##..#.##', '##.#..##', '###...##', '##....##', '.######.'],
-  4: ['##....##', '##....##', '##....##', '########', '......##', '......##', '......##', '......##'],
+  9: ['.######.', '##....##', '##....##', '.#######', '......##', '......##', '##....##', '.######.'],
+  2: ['.######.', '##....##', '......##', '.....##.', '...##...', '.##.....', '##......', '########'],
 }
-const SEQUENCE = [7, 3, 0, 4]
-const CONFIDENCE = { 7: 98.4, 3: 96.2, 0: 99.1, 4: 97.5 }
+// Reads the phone number one digit at a time; confidence varies a little per read
+const NUMBER = '9322070390'
+const SEQUENCE = NUMBER.split('').map(Number)
+const CONFIDENCE = [97.3, 96.2, 98.8, 98.1, 99.1, 98.4, 98.7, 96.9, 97.6, 99.3]
 
 const PIXELS = Array.from({ length: 64 }, (_, i) => ({ x: 4 + (i % 8) * 13, y: 14 + Math.floor(i / 8) * 13 }))
 const LAYERS = [[150, 5], [196, 5], [242, 4]].map(([x, n]) => Array.from({ length: n }, (_, i) => ({ x, y: 20 + (i + 0.5) * (104 / n) })))
@@ -53,8 +56,8 @@ function DigitClassifier() {
     })
     observer.observe(card)
 
-    const showResult = (digit) => {
-      const p = CONFIDENCE[digit]
+    const showResult = (digit, index) => {
+      const p = CONFIDENCE[index]
       const rest = 100 - p
       bars.forEach((bar, i) => {
         const share = i === digit ? p : rest * (i === (digit + 1) % 10 ? 0.45 : 0.55 / 8)
@@ -64,17 +67,17 @@ function DigitClassifier() {
       })
       predRef.current.textContent = `${digit}  ·  ${p}% confident`
       predRef.current.className = 'dc-good'
-      statusRef.current.textContent = `${p}%`
+      statusRef.current.textContent = NUMBER.slice(0, index + 1)
     }
 
-    const classify = async (digit) => {
+    const classify = async (digit, index) => {
       pixels.forEach((p) => p.classList.remove('on'))
       nodes.forEach((n) => n.classList.remove('on'))
       edges.forEach((e) => e.classList.remove('on'))
       bars.forEach((b, i) => { b.style.transform = 'scaleX(0)'; b.classList.remove('win'); labels[i].classList.remove('win') })
       predRef.current.textContent = '…'
       predRef.current.className = 'dc-wait'
-      statusRef.current.textContent = 'INFERENCE'
+      statusRef.current.textContent = index ? NUMBER.slice(0, index) : 'READING'
       const map = DIGITS[digit]
       for (let i = 0; i < 64 && alive; i++) {
         if (map[Math.floor(i / 8)][i % 8] === '#') { pixels[i].classList.add('on'); await sleep(22) }
@@ -85,19 +88,20 @@ function DigitClassifier() {
         nodes.forEach((n) => { if (+n.dataset.layer === layer) n.classList.add('on') })
         await sleep(260)
       }
-      showResult(digit)
-      await sleep(2500)
+      showResult(digit, index)
+      await sleep(index === SEQUENCE.length - 1 ? 3200 : 1500)
     }
 
     if (reduced) {
-      // a finished, still frame: the 7 classified
-      DIGITS[7].join('').split('').forEach((c, i) => pixels[i].classList.toggle('on', c === '#'))
+      // a finished, still frame: the whole number read, ending on its last digit
+      const lastIndex = SEQUENCE.length - 1
+      DIGITS[SEQUENCE[lastIndex]].join('').split('').forEach((c, i) => pixels[i].classList.toggle('on', c === '#'))
       nodes.forEach((n) => n.classList.add('on'))
       edges.forEach((e) => e.classList.add('on'))
-      showResult(7)
+      showResult(SEQUENCE[lastIndex], lastIndex)
     } else {
       ;(async () => {
-        while (alive) for (const d of SEQUENCE) { if (!alive) break; await classify(d) }
+        while (alive) for (let i = 0; i < SEQUENCE.length && alive; i++) await classify(SEQUENCE[i], i)
       })()
     }
 
@@ -105,8 +109,8 @@ function DigitClassifier() {
   }, [])
 
   return (
-    <div ref={cardRef} className="hero-code-animation dc-card" role="img" aria-label="A neural network classifying a handwritten digit with its confidence">
-      <div className="code-animation-bar"><i /><i /><i /><span>predict.py</span><strong ref={statusRef}>INFERENCE</strong></div>
+    <div ref={cardRef} className="hero-code-animation dc-card" role="img" aria-label="A neural network reading the phone number 9322070390 one handwritten digit at a time">
+      <div className="code-animation-bar"><i /><i /><i /><span>predict.py</span><strong ref={statusRef}>READING</strong></div>
       <div className="dc-body">
         <svg viewBox="0 0 336 146" aria-hidden="true">
           <text className="dc-cap" x="4" y="8">INPUT</text>

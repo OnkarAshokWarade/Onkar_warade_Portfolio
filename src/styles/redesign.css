@@ -345,12 +345,6 @@ body::before { opacity: 1; background: linear-gradient(rgba(157, 91, 220, .045) 
 .dc-lbl { fill: #8f879c; font: 600 9px var(--code-font); }
 .dc-lbl.win { fill: #8fdc57; }
 .dc-card .code-animation-bar > strong { min-width: 4.5em; text-align: right; }
-/* Larger than the old code card; height follows the scaled diagram */
-.hero-code-animation.dc-card { width: min(29rem, 100%); height: auto; bottom: 3rem; }
-.dc-card .dc-row { font-size: .74rem; }
-@media (max-width: 47.9375rem) {
-  .hero-code-animation.dc-card { width: min(25rem, 92vw); bottom: 1.5rem; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .dc-px, .dc-edge, .dc-node, .dc-bar { transition: none; }
